@@ -3,7 +3,6 @@ import validator from "validator";
 import slugify from "slugify";
 import geoCoder from "../utils/geocoder.js";
 
-
 const jobSchema = new mongoose.Schema(
   {
     title: {
@@ -89,7 +88,7 @@ const jobSchema = new mongoose.Schema(
       required: [true, "Please provide minimum education required"],
       enum: {
         values: [
-          "Bahelors",
+          "Bachelors",
           "Masters",
           "PhD",
           "Diploma",
@@ -107,7 +106,7 @@ const jobSchema = new mongoose.Schema(
       type: String,
       required: [true, "Please provide experience for this job"],
       enum: {
-        values: ["None", "1 year-2 year", "2 year-5 year", "5+ year"],
+        values: ["None", "1-2 year", "2-5 year", "5+ year"],
         message: "Please make a valid selection for years of Experience",
       },
     },
@@ -186,7 +185,7 @@ jobSchema.pre("save", async function (next) {
 
 export const Job = mongoose.model("Jobs", jobSchema);
 
-// Sample Job
+// Sample Job to post with location
 // {
 //     "title": "Ruby on Rails Developer (Software Engineer)",
 //     "description": "We are looking for a Ruby on Rails Developer to join our team and help them both build new products and work on existing processes. You will be part of a range of work streams from improving existing server and operation processes over translating functional requirements to code to developing new products from scratch.",
@@ -200,7 +199,7 @@ export const Job = mongoose.model("Jobs", jobSchema);
 //     "minEducation": "Masters",
 //     "positions": 1,
 //     "experience": "2 year-5 year",
-//     "salary": "110000"
+//     "salary": 110000
 // }
 
 //Geocoder API - Schema Changes to get the location
@@ -219,3 +218,20 @@ export const Job = mongoose.model("Jobs", jobSchema);
 //         zipCode: String,
 //         country: String,
 //     },
+
+//Sample data to search Jobs in radius
+// {
+//     "title": "NodeJS Developer",
+//     "description": "Must be a Fullstack developer, able to implement Rest APIs in MERN paradigm. Should be able to work with MongoDB, ExpressJS, ReactJS and NodeJS. Should be able to work with Git and Github.",
+//     "email": "employeer@gmail.com",
+//     "address": "651 Rr 2, Oquawa, IL, 61469",
+//     "company": "Knack Tech Ltd",
+//     "industry": [
+//         "Information Technology"
+//     ],
+//     "jobType": "Full-Time",
+//     "minEducation": "Bachelors",
+//     "positions": 5,
+//     "experience": "5+ year",
+//     "salary": 1050000
+// }

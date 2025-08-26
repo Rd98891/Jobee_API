@@ -1,13 +1,16 @@
 import NodeGeocoder from "node-geocoder";
 import dotenv from "dotenv";
 
-//Uncomment this when you want to run and debug the script independently for loading the env variables
-dotenv.config({ path: "./config/config.env" });
+/**
+ This is necessary for geoCoder instance to be able to access environment 
+ variables properly before the location data is added and saved to the DB
+ **/
+ dotenv.config({ path: "./config/config.env" });
 
-console.log("Current Directory: ", process.cwd());
-console.log(
-  `This is from geocoder.js file --> \nGeocoder Provider: ${process.env.GEOCODER_PROVIDER} \nGEOCODER_API_KEY: ${process.env.GEOCODER_API_KEY}`,
-);
+// console.log("Current Directory: ", process.cwd());
+// console.log(
+//   `This is from geocoder.js file --> \nGeocoder Provider: ${process.env.GEOCODER_PROVIDER} \nGEOCODER_API_KEY: ${process.env.GEOCODER_API_KEY}`,
+// );
 
 const options = {
   provider: process.env.GEOCODER_PROVIDER,
