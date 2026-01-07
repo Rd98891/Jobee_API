@@ -11,7 +11,7 @@ class APIFilter {
     const queryObj = { ...this.queryStr };
 
     // Exclude reserved fields
-    const excludedFields = ["sort", "page", "limit", "fields"];
+    const excludedFields = ["sort", "page", "limit", "fields", "search"];
     excludedFields.forEach((field) => delete queryObj[field]);
     
     // 2. Process operator parameters (e.g., salary[gt])
@@ -87,6 +87,41 @@ class APIFilter {
       // Default sort by creation date (newest first)
       this.mongoQuery = this.mongoQuery.sort("-createdAt");
     }
+    return this;
+  }
+
+  // Limits the fields to be returned
+  // Example: /api/v1/jobs?fields=title,salary
+  queryFields() {
+    if (this.queryStr.fields) {
+      const fields = this.queryStr.fields.split(",").join(" ");
+      this.mongoQuery = this.mongoQuery.select(fields);
+    }
+    else {
+      this.mongoQuery = this.mongoQuery.select("-__v");
+    }
+    return this;
+  } 
+
+  // Search by query
+  // Example: /api/v1/jobs?search=developer
+  querySearch() {
+    if (this.queryStr.search) {
+      const searchText = this.queryStr.search.split("-").join(" ");
+      this.mongoQuery = this.mongoQuery.find({ $text: { $search: searchText } });
+    }
+    return this;
+  }
+
+  // Pagination
+  // Example: /api/v1/jobs?page=2&limit=10
+  queryPagination() {
+    const page = (this.queryStr.page * 1) || 1;
+    const limit = this.queryStr.limit * 1 || 10;
+    const skip = (page - 1) * limit;
+
+    this.mongoQuery = this.mongoQuery.skip(skip).limit(limit);
+
     return this;
   }
 }

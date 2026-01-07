@@ -16,8 +16,11 @@
     "prettier": "^3.5.3"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "crypto": "^1.0.1",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.15.1",
     "node-geocoder": "^4.4.1",
     "readline-sync": "^1.4.10",

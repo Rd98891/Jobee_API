@@ -1,6 +1,6 @@
 # Jobee_API
 
-A comprehensive Node.js REST API for job management with geolocation-based search, advanced filtering, and API key authentication. Built with Express.js, MongoDB, and modern ES modules [[memory:5348716]].
+A comprehensive Node.js REST API for job management with geolocation-based search, advanced filtering, and API key authentication. Built with Express.js, MongoDB, and modern ES modules.
 
 ## Table of Contents
 
@@ -32,8 +32,8 @@ A comprehensive Node.js REST API for job management with geolocation-based searc
 ## Technologies Used
 
 - **Backend Framework**: Node.js with Express.js
-- **Database**: MongoDB with Mongoose ODM [[memory:5348725]]
-- **Module System**: ES Modules (type: "module") [[memory:5348716]]
+- **Database**: MongoDB with Mongoose ODM 
+- **Module System**: ES Modules (type: "module")
 - **Geocoding**: Node-Geocoder for location services
 - **Validation**: Mongoose validators and custom validation
 - **Slug Generation**: Slugify for URL-friendly job titles
