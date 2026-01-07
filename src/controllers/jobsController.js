@@ -8,7 +8,10 @@ export const getJobs = async (req, res) => {
   //Filter job
   const apiFilters = new APIFilter(Job.find(), req.query)
     .queryfilter()
-    .querySort();
+    .querySort()
+    .queryFields()
+    .querySearch()
+    .queryPagination();
 
   // Fetch all jobs from the database
   const jobs = await apiFilters.mongoQuery;

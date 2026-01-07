@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import fs from "fs";
 import jobsRouter from "./routes/jobs.js";
+import authRouter from "./routes/auth.js";
 import apiKeyRouter from "./routes/apikey.route.js";
 import connectDB from "./db/index.js";
 import { errorMiddleware } from "./middlewares/errorMiddleware.js";
@@ -41,6 +42,9 @@ app.use(express.json());
 
 // Mounting OR Importing JOB routes from Router
 app.use("/api/v1", jobsRouter);
+
+// Mounting OR Importing Auth routes from Router
+app.use("/api/v1", authRouter);
 
 // Mounting OR Importing Test routes from Router
 app.use("/api/v1/test", apiKeyRouter);
